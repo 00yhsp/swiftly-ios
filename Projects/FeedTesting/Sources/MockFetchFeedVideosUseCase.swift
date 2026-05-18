@@ -1,4 +1,4 @@
-import CoreDomain
+import FeedInterface
 
 public final class MockFetchFeedVideosUseCase: FetchFeedVideosUseCase, @unchecked Sendable {
     public enum Result {

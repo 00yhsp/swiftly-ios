@@ -1,4 +1,3 @@
-import CoreDomain
 import FeedInterface
 import RIBs
 
@@ -7,16 +6,16 @@ public final class FeedBuilder: Builder<FeedDependency>, FeedBuildable {
         super.init(dependency: dependency)
     }
 
+    @MainActor
     public func build(withListener listener: FeedListener?) -> FeedRouting {
         let component = FeedComponent(dependency: dependency)
         let viewController = FeedViewController()
-        let reactor = FeedReactor(
-            fetchFeedVideosUseCase: component.fetchFeedVideosUseCase,
-            listener: listener
+        let interactor = FeedInteractor(
+            presenter: viewController,
+            fetchFeedVideosUseCase: component.fetchFeedVideosUseCase
         )
-        let interactor = FeedInteractor(presenter: viewController)
 
-        viewController.reactor = reactor
+        viewController.reactor = interactor
         interactor.listener = listener
 
         return FeedRouter(
@@ -28,7 +27,10 @@ public final class FeedBuilder: Builder<FeedDependency>, FeedBuildable {
 
 final class FeedComponent: Component<FeedDependency> {
     var fetchFeedVideosUseCase: any FetchFeedVideosUseCase {
-        dependency.fetchFeedVideosUseCase
+        FetchFeedVideosUseCaseImpl(
+            repository: FeedRepositoryImpl(
+                networkClient: dependency.networkClient
+            )
+        )
     }
 }
-

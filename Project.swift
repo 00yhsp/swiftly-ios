@@ -7,7 +7,7 @@ let project = Project(
     name: "Swiftly",
     organizationName: "00yhsp",
     settings: .settings(base: [
-        "SWIFT_VERSION": "5.0",
+        "SWIFT_VERSION": "6.0",
         "IPHONEOS_DEPLOYMENT_TARGET": "18.0",
         "MARKETING_VERSION": "1.0",
         "CURRENT_PROJECT_VERSION": "1",
@@ -21,10 +21,12 @@ let project = Project(
             sources: ["Projects/App/Sources/**"],
             resources: ["Projects/App/Resources/**"],
             dependencies: [
-                .target(name: "CoreDomain"),
+                .target(name: "CoreNetwork"),
                 .target(name: "Feed"),
                 .target(name: "FeedInterface"),
-                .external(name: "RIBs")
+                .target(name: "Shared"),
+                .external(name: "RIBs"),
+                .external(name: "Loggable")
             ]
         ),
         appTarget(
@@ -34,10 +36,9 @@ let project = Project(
             sources: ["Projects/FeedExample/Sources/**"],
             resources: ["Projects/FeedExample/Resources/**"],
             dependencies: [
-                .target(name: "CoreDomain"),
+                .target(name: "CoreNetwork"),
                 .target(name: "Feed"),
                 .target(name: "FeedInterface"),
-                .target(name: "FeedTesting"),
                 .external(name: "RIBs")
             ]
         ),
@@ -47,7 +48,8 @@ let project = Project(
         frameworkTarget(
             name: "DesignSystem",
             dependencies: [
-                .target(name: "Shared")
+                .target(name: "Shared"),
+                .external(name: "Kingfisher")
             ]
         ),
         frameworkTarget(
@@ -62,14 +64,14 @@ let project = Project(
         frameworkTarget(
             name: "FeedInterface",
             dependencies: [
-                .target(name: "CoreDomain"),
+                .target(name: "CoreNetwork"),
                 .external(name: "RIBs")
             ]
         ),
         frameworkTarget(
             name: "Feed",
             dependencies: [
-                .target(name: "CoreDomain"),
+                .target(name: "CoreNetwork"),
                 .target(name: "DesignSystem"),
                 .target(name: "FeedInterface"),
                 .external(name: "RIBs"),
@@ -80,7 +82,6 @@ let project = Project(
         frameworkTarget(
             name: "FeedTesting",
             dependencies: [
-                .target(name: "CoreDomain"),
                 .target(name: "FeedInterface")
             ]
         ),
