@@ -1,9 +1,11 @@
-import CoreDomain
+import CoreNetwork
 import Feed
 import FeedInterface
+import Loggable
 import RIBs
 import UIKit
 
+@Loggable
 final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     var window: UIWindow?
 
@@ -30,38 +32,16 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     }
 }
 
-extension SceneDelegate: FeedListener {
+extension SceneDelegate: @MainActor FeedListener {
     func feedDidSelect(video: FeedVideo) {
-        // Video playback will be routed to a dedicated feature when it is introduced.
+        logger.notice("\(video.title, privacy: .public)")
     }
 }
 
 private final class AppRootDependency: Dependency {}
 
 private final class AppRootComponent: Component<AppRootDependency>, FeedDependency {
-    let fetchFeedVideosUseCase: any FetchFeedVideosUseCase = AppFetchFeedVideosUseCase()
+    let networkClient = NetworkClient(
+        baseURL: URL(string: "https://swiftly-api.00yhsp.com")!
+    )
 }
-
-private struct AppFetchFeedVideosUseCase: FetchFeedVideosUseCase {
-    func execute() async throws -> [FeedVideo] {
-        [
-            FeedVideo(
-                id: FeedVideoID(rawValue: "wwdc-sample-1"),
-                title: "Meet Swiftly",
-                subtitle: "A short-form WWDC feed prototype",
-                durationText: "1:24",
-                thumbnailURL: nil,
-                playbackURL: nil
-            ),
-            FeedVideo(
-                id: FeedVideoID(rawValue: "wwdc-sample-2"),
-                title: "UIKit, RIBs, and ReactorKit",
-                subtitle: "Initial architecture skeleton",
-                durationText: "2:08",
-                thumbnailURL: nil,
-                playbackURL: nil
-            )
-        ]
-    }
-}
-

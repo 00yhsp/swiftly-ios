@@ -11,7 +11,8 @@ public struct FeedVideoID: Hashable, Sendable {
 public struct FeedVideo: Equatable, Identifiable, Sendable {
     public let id: FeedVideoID
     public let title: String
-    public let subtitle: String
+    public let summary: String
+    public let hasCodeBlocks: Bool
     public let durationText: String
     public let thumbnailURL: URL?
     public let playbackURL: URL?
@@ -19,17 +20,18 @@ public struct FeedVideo: Equatable, Identifiable, Sendable {
     public init(
         id: FeedVideoID,
         title: String,
-        subtitle: String,
+        summary: String,
+        hasCodeBlocks: Bool,
         durationText: String,
         thumbnailURL: URL?,
         playbackURL: URL?
     ) {
         self.id = id
         self.title = title
-        self.subtitle = subtitle
+        self.summary = summary
+        self.hasCodeBlocks = hasCodeBlocks
         self.durationText = durationText
         self.thumbnailURL = thumbnailURL
         self.playbackURL = playbackURL
     }
 }
-

@@ -1,6 +1,6 @@
 import Foundation
 
-public struct NetworkClient {
+public struct NetworkClient: @unchecked Sendable {
     private let baseURL: URL
     private let session: URLSession
     private let decoder: JSONDecoder
@@ -70,4 +70,3 @@ public struct NetworkClient {
         return request
     }
 }
-

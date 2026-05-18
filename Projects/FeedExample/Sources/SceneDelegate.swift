@@ -1,7 +1,6 @@
-import CoreDomain
+import CoreNetwork
 import Feed
 import FeedInterface
-import FeedTesting
 import RIBs
 import UIKit
 
@@ -34,13 +33,14 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     }
 }
 
-extension SceneDelegate: FeedListener {
+extension SceneDelegate: @MainActor FeedListener {
     func feedDidSelect(video: FeedVideo) {}
 }
 
 private final class FeedExampleRootDependency: Dependency {}
 
 private final class FeedExampleRootComponent: Component<FeedExampleRootDependency>, FeedDependency {
-    let fetchFeedVideosUseCase: any FetchFeedVideosUseCase = MockFetchFeedVideosUseCase()
+    let networkClient = NetworkClient(
+        baseURL: URL(string: "https://swiftly-api.00yhsp.com")!
+    )
 }
-

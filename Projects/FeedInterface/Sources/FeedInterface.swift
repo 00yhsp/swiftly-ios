@@ -1,8 +1,8 @@
-import CoreDomain
+import CoreNetwork
 import RIBs
 
 public protocol FeedDependency: Dependency {
-    var fetchFeedVideosUseCase: any FetchFeedVideosUseCase { get }
+    var networkClient: NetworkClient { get }
 }
 
 public protocol FeedListener: AnyObject {
@@ -11,7 +11,7 @@ public protocol FeedListener: AnyObject {
 
 public protocol FeedRouting: ViewableRouting {}
 
+@MainActor
 public protocol FeedBuildable: Buildable {
     func build(withListener listener: FeedListener?) -> FeedRouting
 }
-
