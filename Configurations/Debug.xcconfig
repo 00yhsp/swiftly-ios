@@ -1,0 +1,7 @@
+CODE_SIGN_STYLE = Automatic
+CODE_SIGN_IDENTITY = Apple Development
+
+// Put signing values in Signing.xcconfig.
+// Example:
+// DEVELOPMENT_TEAM = ABCDE12345
+#include? "Signing.xcconfig"

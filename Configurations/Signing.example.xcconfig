@@ -1,0 +1,4 @@
+// Copy this file to Signing.xcconfig for local development.
+// CI can generate Signing.xcconfig from secrets before running tuist generate or xcodebuild.
+
+DEVELOPMENT_TEAM = ABCDE12345

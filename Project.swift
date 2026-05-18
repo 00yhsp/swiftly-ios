@@ -2,6 +2,12 @@ import ProjectDescription
 
 let deploymentTargets: DeploymentTargets = .iOS("18.0")
 let bundlePrefix = "com.00yhsp.Swiftly"
+let appTargetSettings: Settings = .settings(
+    configurations: [
+        .debug(name: "Debug", xcconfig: "Configurations/Debug.xcconfig"),
+        .release(name: "Release", xcconfig: "Configurations/Release.xcconfig")
+    ]
+)
 
 let project = Project(
     name: "Swiftly",
@@ -130,7 +136,8 @@ func appTarget(
         infoPlist: .file(path: infoPlist),
         sources: sources,
         resources: resources,
-        dependencies: dependencies
+        dependencies: dependencies,
+        settings: appTargetSettings
     )
 }
 
